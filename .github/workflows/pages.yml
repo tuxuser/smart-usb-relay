@@ -1,0 +1,63 @@
+name: Pages
+
+# Runs the other workflows and publishes what they build.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  hardware:
+    uses: ./.github/workflows/hardware.yml
+
+  case:
+    uses: ./.github/workflows/case.yml
+
+  firmware:
+    uses: ./.github/workflows/firmware.yml
+
+  deploy:
+    name: Publish outputs
+    needs: [hardware, case, firmware]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: smart-usb-relay-fab-${{ github.sha }}
+          path: fab
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: smart-usb-relay-docs-${{ github.sha }}
+          path: kibot
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: smart-usb-relay-case-${{ github.sha }}
+          path: case/render
+
+      - name: Build site
+        run: scripts/build_site.sh
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

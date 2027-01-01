@@ -69,5 +69,21 @@ print(f"{len(rows)} placements")
 EOF
 rm "$OUT/pos.csv"
 
+echo "== Parts list for five boards (LCSC format)"
+python3 - "$OUT/$NAME-bom.csv" "$OUT/$NAME-lcsc.csv" <<'EOF'
+import csv, sys
+
+BOARDS = 5
+bom_path, lcsc_path = sys.argv[1:]
+with open(bom_path, newline="") as f, open(lcsc_path, "w", newline="") as out:
+    w = csv.writer(out)
+    w.writerow(["LCSC Part Number", "Quantity", "Description", "Customer Part Number"])
+    for row in csv.DictReader(f):
+        refs = row["Designator"].split(",")
+        w.writerow([row["LCSC"], BOARDS * len(refs), row["Comment"], " ".join(refs)])
+    # Not in the BOM: U1 is fitted by hand. One 40-pin strip is enough for two boards.
+    w.writerow(["C47940", (BOARDS + 1) // 2, "Socket strip 1x40, 5.7 mm high", "U1"])
+EOF
+
 echo "== Done: $OUT/"
 ls -1 "$OUT"

@@ -1,7 +1,9 @@
 name: Firmware
 
 on:
+  workflow_call:
   push:
+    branches-ignore: [main] # run by pages.yml
     paths:
       - "firmware/**"
       - ".github/workflows/firmware.yml"

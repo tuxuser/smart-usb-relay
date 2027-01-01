@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart USB Relay: build outputs</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+  .images { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .images img { width: 100%; background: #fff; border-radius: 6px; }
+  li { margin: 0.3rem 0; }
+</style>
+</head>
+<body>
+<h1>Smart USB Relay</h1>
+<p>Files built from commit <code>@COMMIT@</code>. The instructions are in the <a href="https://github.com/tuxuser/smart-usb-relay/tree/@COMMIT@#readme">README</a>.</p>
+
+<div class="images">
+  <img src="kibot/img/Smart%20USB%20Relay-3D_top.png" alt="Board from above">
+  <img src="kibot/img/Smart%20USB%20Relay-3D_bottom.png" alt="Board from below">
+  <img src="case/case-assembly.png" alt="Exploded view of the case with the board">
+</div>
+
+<h2>Order the board</h2>
+<ul>
+  <li><a href="fab/smart-usb-relay-gerbers.zip">Gerber and drill files</a> for JLCPCB</li>
+  <li><a href="fab/smart-usb-relay-bom.csv">BOM</a> and <a href="fab/smart-usb-relay-cpl.csv">pick and place file</a> for assembly at JLCPCB</li>
+  <li><a href="fab/smart-usb-relay-lcsc.csv">LCSC parts list</a> for five boards, if you solder them yourself. It contains 5.7 mm sockets, which need the 5.7 mm case below.</li>
+  <li>Drill files alone: <a href="fab/gerbers/Smart%20USB%20Relay-PTH.drl">plated</a>, <a href="fab/gerbers/Smart%20USB%20Relay-NPTH.drl">not plated</a></li>
+</ul>
+
+<h2>Print the case</h2>
+<ul>
+  <li>5 mm sockets: <a href="case/case-base.stl">base</a>, <a href="case/case-lid.stl">lid</a></li>
+  <li>5.7 mm sockets: <a href="case/case-base-5.7mm-sockets.stl">base</a>, <a href="case/case-lid-5.7mm-sockets.stl">lid</a></li>
+</ul>
+
+<h2>Design documents</h2>
+<ul>
+  <li><a href="kibot/docs/Smart%20USB%20Relay-schematic.pdf">Schematic</a></li>
+  <li><a href="kibot/docs/Smart%20USB%20Relay-ibom.html">Interactive placement and BOM</a></li>
+  <li><a href="kibot/3d/Smart%20USB%20Relay-3D.step">Board as a STEP model</a></li>
+  <li>Check reports: <a href="kibot/Smart%20USB%20Relay-erc.html">ERC</a>, <a href="kibot/Smart%20USB%20Relay-drc.html">DRC</a></li>
+</ul>
+</body>
+</html>

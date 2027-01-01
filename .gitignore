@@ -11,6 +11,10 @@ _autosave-*
 # JLC order files, built by scripts/fab.sh (and CI)
 fab/
 
+# KiBot documentation and the GitHub Pages site
+kibot/
+_site/
+
 # ESPHome
 firmware/.esphome/
 firmware/secrets.yaml

@@ -1,7 +1,9 @@
 name: Hardware
 
 on:
+  workflow_call:
   push:
+    branches-ignore: [main] # run by pages.yml
     paths:
       - "hardware/**"
       - "scripts/fab.sh"
