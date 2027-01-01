@@ -7,7 +7,7 @@
 - Push button on the side for use without Home Assistant
 - Talks [Thread](https://www.threadgroup.org/) through [ESPHome](https://esphome.io/) and updates over the air
 - Remembers its state after a power cut
-- 30.5 x 21.7 mm board and a printed snap-fit case
+- 30.5 x 23.2 mm board and a printed snap-fit case
 
 The output is a charging port. It carries no USB data.
 
@@ -58,8 +58,8 @@ If the output is overloaded it switches off and stays off. Turn it on again from
 1. Download the order files from the latest **Hardware** workflow run, or build them with `scripts/fab.sh`. You need [KiCad](https://www.kicad.org/) 10 for that.
 2. Upload `smart-usb-relay-gerbers.zip` to [JLCPCB](https://jlcpcb.com/), then the BOM and CPL for assembly. Check the orientation of every part in the preview and choose "Remove Order Number".
 3. Flash the SuperMini.
-4. Solder 2.54 mm sockets, 5 mm high, to the board. The lid does not fit over the common 8.5 mm ones unless you change `module_gap` in the case model. Only seven SuperMini pins are used: 5V and GND on the left, IO4, IO3, IO0, RX and TX on the right. Solder pins to the SuperMini in those positions only, because the USB-C connector sits under the others.
-5. Plug in the SuperMini with its USB connector at the edge marked `USB`.
+4. Solder 2.54 mm sockets, 5 mm high, to the board. The lid does not fit over the common 8.5 mm ones unless you change `module_gap` in the case model. Solder pins to the SuperMini only where the board has holes: IO9, GND and 5V on the left, IO8, IO5, IO4, IO3, IO0, RX and TX on the right. The button and the USB-C connector sit under the others. The pins at the four corners hold the module level.
+5. Plug in the SuperMini with its USB connector at the edge marked `USB`. From then on, unplug the charger before you connect anything to the SuperMini's own USB. Otherwise the charger can push current into your computer.
 
 ## Case
 

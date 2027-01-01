@@ -16,7 +16,7 @@ MODULE_Z = SOCKET_H + SPACER_H
 MODULE_TOP = MODULE_Z + MODULE_PCB_T
 PITCH = 2.54
 PIN_X = 7.62
-FITTED_PINS = [(-PIN_X, row) for row in (-4, -3)] + [(PIN_X, row) for row in (-4, -3, -2, 1, 2)]
+FITTED_PINS = [(-PIN_X, row) for row in (-4, -3, 4)] + [(PIN_X, row) for row in (-4, -3, -2, 1, 2, 3, 4)]
 
 BLACK = (0.06, 0.06, 0.07)
 PLASTIC = (0.13, 0.13, 0.14)

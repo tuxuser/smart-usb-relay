@@ -1669,7 +1669,7 @@
 			(symbol "ESP32-H2_SuperMini_0_1"
 				(rectangle
 					(start -10.16 5.08)
-					(end 10.16 -10.16)
+					(end 10.16 -15.24)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1680,6 +1680,24 @@
 				)
 			)
 			(symbol "ESP32-H2_SuperMini_1_1"
+				(pin bidirectional line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "IO9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin power_in line
 					(at -12.7 -7.62 0)
 					(length 2.54)
@@ -1709,6 +1727,42 @@
 						)
 					)
 					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -10.16 180)
+					(length 2.54)
+					(name "IO8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 -12.7 180)
+					(length 2.54)
+					(name "IO5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2675,6 +2729,18 @@
 	(no_connect
 		(at 88.9 139.7)
 		(uuid "3da35ba7-067c-57af-9cb1-6876c54ba313")
+	)
+	(no_connect
+		(at 88.9 144.78)
+		(uuid "67ab25e3-c89a-57a8-94fd-2236e5e0b6d6")
+	)
+	(no_connect
+		(at 63.5 134.62)
+		(uuid "abd908a2-7837-540a-b964-691a98c71006")
+	)
+	(no_connect
+		(at 88.9 142.24)
+		(uuid "c3c421c5-efeb-5755-b013-20f70df1bcea")
 	)
 	(no_connect
 		(at 88.9 137.16)
@@ -4047,11 +4113,20 @@
 				)
 			)
 		)
+		(pin "1"
+			(uuid "77d86115-cdcc-564d-a509-c56e17d4eaf1")
+		)
 		(pin "8"
 			(uuid "8025a03a-eec2-5c8a-8f3b-0b9e19cf2e5d")
 		)
 		(pin "9"
 			(uuid "0c93b015-0034-524a-a525-d53fbda48a10")
+		)
+		(pin "11"
+			(uuid "dd35e9f7-5c90-5ce5-8a52-50bf185c981b")
+		)
+		(pin "12"
+			(uuid "cdc9e551-4935-576d-bee8-e324cc8f8f54")
 		)
 		(pin "13"
 			(uuid "61208f73-d807-51d9-9f75-5af1e679a4c0")

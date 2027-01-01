@@ -2,7 +2,7 @@
 	(version 20240108)
 	(generator "pcbnew")
 	(layer "F.Cu")
-	(descr "ESP32-H2 SuperMini (24 x 18.4 mm) on 2.54 mm pitch sockets, rows 15.24 mm apart. Only pins 8, 9, 13, 14, 17, 18 and 19 are fitted: a USB-C receptacle sits between the left pins. Top view, antenna end at the top. The courtyard covers only the sockets. Parts under the module must stay below the socket height.")
+	(descr "ESP32-H2 SuperMini (24 x 18.4 mm) on 2.54 mm pitch sockets, rows 15.24 mm apart. Only pins 1, 8, 9, 11 to 14 and 17 to 19 are fitted: the push button and a USB-C receptacle sit between the left pins. Top view, antenna end at the top. The courtyard covers only the sockets. Parts under the module must stay below the socket height.")
 	(tags "ESP32-H2 SuperMini module header")
 	(attr through_hole exclude_from_bom exclude_from_pos_files)
 	(property "Reference" "REF**"
@@ -66,6 +66,16 @@
 		)
 	)
 	(fp_rect
+		(start -8.89 -11.43)
+		(end -6.35 -8.89)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_rect
 		(start -8.89 6.72)
 		(end -6.35 11.43)
 		(stroke
@@ -76,7 +86,7 @@
 		(layer "F.CrtYd")
 	)
 	(fp_rect
-		(start 6.35 -6.35)
+		(start 6.35 -11.43)
 		(end 8.89 -1.27)
 		(stroke
 			(width 0.05)
@@ -95,6 +105,12 @@
 		(fill no)
 		(layer "F.CrtYd")
 	)
+	(pad "1" thru_hole rect
+		(at -7.62 -10.16)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+	)
 	(pad "8" thru_hole circle
 		(at -7.62 7.62)
 		(size 1.7 1.7)
@@ -103,6 +119,18 @@
 	)
 	(pad "9" thru_hole circle
 		(at -7.62 10.16)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "11" thru_hole circle
+		(at 7.62 -10.16)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "12" thru_hole circle
+		(at 7.62 -7.62)
 		(size 1.7 1.7)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")

@@ -6,7 +6,7 @@ part = "assembly"; // base, lid, assembly, collision
 board_stl = "board.stl"; // mesh from scripts/render_case.sh
 
 // Board and connectors
-board = [30.5, 21.7];
+board = [30.5, 23.2];
 pcb_t = 1.6;
 usb_y = 10.3; // center line of both connectors
 usb_c = [8.94, 3.3];
@@ -21,10 +21,10 @@ module_gap = 7.5;
 module_pcb_t = 1;
 module_usb_h = 3.3;
 module_top = pcb_t + module_gap + module_pcb_t + module_usb_h;
-module_y = [-1.6, 23.6];
+module_y = [-1.6, 23.7];
 
 // SW1 actuator, reaches through the end wall
-switch_y = 18.6;
+switch_y = 17.99;
 switch_z = pcb_t + 1.7;
 switch_d = 2;
 
@@ -78,8 +78,11 @@ module connector_openings() {
 }
 
 module button_opening() {
+    d = switch_d + 2 * clearance;
     translate([outer_x[0] - 1, switch_y, switch_z]) rotate([0, 90, 0])
-        cylinder(d = switch_d + 2 * clearance, h = end_wall + 1 + eps);
+        cylinder(d = d, h = end_wall + 1 + eps);
+    // Joins the USB-C opening, the wall between them would be too thin to print
+    cuboid([outer_x[0] - 1, cavity_x[0] + eps], [usb_y, switch_y], [switch_z - d / 2, switch_z + d / 2]);
 }
 
 // Triangular ridge along both long sides, grown by gap for the matching groove.
@@ -149,11 +152,11 @@ module lid() {
 
 // SuperMini and its sockets, which are not part of the board mesh
 module supermini() {
-    translate([10.28, 11.6, 0]) {
+    translate([10.28, 11.68, 0]) {
         cuboid([-9.2, 9.2], [-12, 12], [pcb_t + module_gap, pcb_t + module_gap + module_pcb_t]);
         cuboid([-4.5, 4.5], [-13, -5.6], [pcb_t + module_gap, module_top]);
-        for (y = [[-11.4, -6.4], [1.3, 6.3]]) cuboid([6.4, 8.9], y, [pcb_t, pcb_t + module_gap]);
-        cuboid([-8.9, -6.4], [-11.4, -6.4], [pcb_t, pcb_t + module_gap]);
+        for (y = [[-11.4, -3.8], [1.3, 11.4]]) cuboid([6.4, 8.9], y, [pcb_t, pcb_t + module_gap]);
+        for (y = [[-11.4, -6.4], [8.9, 11.4]]) cuboid([-8.9, -6.4], y, [pcb_t, pcb_t + module_gap]);
     }
 }
 
