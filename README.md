@@ -13,6 +13,16 @@ The output is a charging port. It carries no USB data.
 
 Use a charger that supplies at least 2 A at 5 V. The box does not check what your charger can deliver.
 
+## Board
+
+| Top | Bottom |
+|---|---|
+| ![Board from above](docs/pcb-top.png) | ![Board from below](docs/pcb-bottom.png) |
+| **3D view** | **With the ESP32-H2 SuperMini fitted** |
+| ![Board in 3D](docs/pcb-3d.png) | ![Board with the SuperMini on its sockets](docs/pcb-stacked.png) |
+
+The SuperMini in the last image is a simplified model.
+
 ## Firmware
 
 `firmware/smart-usb-relay.yaml` is an ESPHome package (ESPHome 2026.10.0 or newer). Each box gets a small device file in the ESPHome dashboard that pulls it from GitHub, so changes pushed to `main` reach a box the next time you press **Install** there.
@@ -59,7 +69,7 @@ The model is `case/case.scad` for [OpenSCAD](https://openscad.org/). `scripts/re
 
 ## Development
 
-The design and the reasons behind it are in [SPEC.md](SPEC.md). Three workflows check every change:
+The design and the reasons behind it are in [SPEC.md](SPEC.md). `scripts/render_board.sh` renders the board images on this page. Three workflows check every change:
 
 - **Hardware** runs the electrical and layout checks, builds the order files, and documents the board with [KiBot](https://github.com/INTI-CMNB/KiBot).
 - **Case** renders the case and checks clearance.
