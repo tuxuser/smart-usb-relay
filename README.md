@@ -1,22 +1,17 @@
 # Smart USB Relay
 
-An inline USB-C box that switches and meters 5 V power to a USB gadget (lamp, fan, sensor) from Home Assistant. Charger → box → device.
+![Exploded view of the case with the board](docs/case.png)
 
-- ESP32-H2 SuperMini running ESPHome over Thread, with updates over the air
-- TPS2557 current-limited switch (3 A), INA226 voltage/current/power metering → kWh in the Energy dashboard
-- USB-C in and out: fixed 5 V sink towards the charger, 1.5 A / 3 A source towards the device (follows what the charger offers)
-- 60 × 30 mm, 2 layers, assembled by JLCPCB (except the SuperMini, which sits on headers)
+- Switches 5 V USB power for a lamp, fan or charger from Home Assistant
+- USB-C in, USB-A out, up to 1.5 A
+- Push button on the side for use without Home Assistant
+- Talks [Thread](https://www.threadgroup.org/) through [ESPHome](https://esphome.io/) and updates over the air
+- Remembers its state after a power cut
+- 30.5 x 21.7 mm board and a printed snap-fit case
 
-The full design and the reasons behind it are in [SPEC.md](SPEC.md).
+The output is a charging port. It carries no USB data.
 
-## Layout
-
-| Path | What |
-|---|---|
-| `hardware/` | KiCad 10 project, project symbol/footprint libraries, footprints converted from LCSC (`lcsc/`) |
-| `firmware/` | ESPHome configuration |
-| `case/` | 3D-printed case: Fusion script (`build_case.py`) and the base and lid STLs |
-| `scripts/fab.sh` | ERC + DRC (with schematic parity), then Gerbers, drill, BOM and CPL for JLCPCB into `fab/` |
+Use a charger that supplies at least 2 A at 5 V. The box does not check what your charger can deliver.
 
 ## Firmware
 
@@ -34,7 +29,7 @@ The full design and the reasons behind it are in [SPEC.md](SPEC.md).
 
    packages:
      smart_usb_relay:
-       url: https://github.com/Kostecki/smart-usb-relay
+       url: https://github.com/tuxuser/smart-usb-relay
        files: [firmware/smart-usb-relay.yaml]
        ref: main
        refresh: 0s # fetch the latest main on every build
@@ -44,16 +39,28 @@ The full design and the reasons behind it are in [SPEC.md](SPEC.md).
 3. Flash the SuperMini over its own USB-C **before** fitting it to the board: **Install → Plug into this computer** (Chrome or Edge). If the port doesn't show up, hold BOOT while plugging it in.
 4. It joins your Thread network as a router and Home Assistant discovers it. Later updates: **Install → Wirelessly**.
 
-Before it's on the board, the ADC pins float, so "Device attached" and the charger readings are meaningless.
+Entities: Output, Overcurrent tripped. Settings: Power-on behavior.
 
-Entities: Output, Device attached, Output powered, Overcurrent tripped, Voltage, Current, Power, Energy, Charger advertised current, Advertised to device; config: Power-on behavior, Force output, Current limit.
+If the output is overloaded it switches off and stays off. Turn it on again from Home Assistant or with the button. If you set the power-on behavior to "On", plugging the box in again also turns it on.
 
-## Order files
+## Ordering and assembly
 
-CI runs `scripts/fab.sh` on every change to the hardware and uploads `fab/` as a build artifact. Locally:
+1. Download the order files from the latest **Hardware** workflow run, or build them with `scripts/fab.sh`. You need [KiCad](https://www.kicad.org/) 10 for that.
+2. Upload `smart-usb-relay-gerbers.zip` to [JLCPCB](https://jlcpcb.com/), then the BOM and CPL for assembly. Check the orientation of every part in the preview and choose "Remove Order Number".
+3. Flash the SuperMini.
+4. Solder 2.54 mm sockets, 5 mm high, to the board. The lid does not fit over the common 8.5 mm ones unless you change `module_gap` in the case model. Only seven SuperMini pins are used: 5V and GND on the left, IO4, IO3, IO0, RX and TX on the right. Solder pins to the SuperMini in those positions only, because the USB-C connector sits under the others.
+5. Plug in the SuperMini with its USB connector at the edge marked `USB`.
 
-```sh
-KICAD_CLI=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli scripts/fab.sh
-```
+## Case
 
-Upload `fab/smart-usb-relay-gerbers.zip`, then the BOM and CPL for assembly. Leave U1 (SuperMini), the test pads and the mounting holes out of assembly (they're already excluded from the BOM and CPL), and choose "Remove Order Number".
+Print `case/case-base.stl` and `case/case-lid.stl`. They need no supports in the orientation they are saved in. The button on the board reaches through the case, so there is no separate cap to print.
+
+The model is `case/case.scad` for [OpenSCAD](https://openscad.org/). `scripts/render_case.sh` renders the parts and checks that they clear the board.
+
+## Development
+
+The design and the reasons behind it are in [SPEC.md](SPEC.md). Three workflows check every change:
+
+- **Hardware** runs the electrical and layout checks, builds the order files, and documents the board with [KiBot](https://github.com/INTI-CMNB/KiBot).
+- **Case** renders the case and checks clearance.
+- **Firmware** compiles the ESPHome configuration.
