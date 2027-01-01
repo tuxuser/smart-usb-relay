@@ -17,5 +17,6 @@ firmware/secrets.yaml
 
 .DS_Store
 
-# Board model for the case, regenerated with the command in case/build_case.py
-case/*.step
+# Case renderings and the board mesh, built by scripts/render_case.sh
+case/board.stl
+case/render/

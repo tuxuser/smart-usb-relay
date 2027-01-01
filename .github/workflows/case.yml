@@ -1,0 +1,44 @@
+name: Case
+
+on:
+  push:
+    paths:
+      - "case/**"
+      - "hardware/**"
+      - "scripts/render_case.sh"
+      - ".github/workflows/case.yml"
+  pull_request:
+    paths:
+      - "case/**"
+      - "hardware/**"
+      - "scripts/render_case.sh"
+      - ".github/workflows/case.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Case parts and renderings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Export board mesh
+        run: >
+          docker run --rm --user root -v "$PWD:/work" -w /work kicad/kicad:10.0.9-full
+          kicad-cli pcb export stl --subst-models --user-origin 100x120.6mm -f
+          -o case/board.stl "hardware/Smart USB Relay.kicad_pcb"
+
+      - name: Render case and check clearance
+        run: >
+          docker run --rm -v "$PWD:/work" -w /work openscad/openscad:bookworm.2026-12-30
+          scripts/render_case.sh
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smart-usb-relay-case-${{ github.sha }}
+          path: case/render/
+          if-no-files-found: error
