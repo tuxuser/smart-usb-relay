@@ -1,0 +1,50 @@
+# Documentation outputs. The JLCPCB order files come from scripts/fab.sh.
+kibot:
+  version: 1
+
+preflight:
+  erc:
+    enabled: true
+    warnings_as_errors: false
+  drc:
+    enabled: true
+    schematic_parity: true
+    warnings_as_errors: false
+
+outputs:
+  - name: schematic
+    comment: Schematic as PDF
+    type: pdf_sch_print
+    dir: docs
+
+  - name: interactive_bom
+    comment: Placement and bill of materials in the browser
+    type: ibom
+    dir: docs
+
+  - name: board_step
+    comment: Board with components for CAD
+    type: export_3d
+    dir: 3d
+    options:
+      format: step
+
+  - name: render_top
+    comment: Board from above
+    type: render_3d
+    dir: img
+    options: &render
+      view: top
+      ray_tracing: false
+      background1: "#FFFFFF"
+      background2: "#FFFFFF"
+      width: 1600
+      height: 1200
+
+  - name: render_bottom
+    comment: Board from below
+    type: render_3d
+    dir: img
+    options:
+      <<: *render
+      view: bottom

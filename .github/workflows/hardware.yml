@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       # Same KiCad version as used to edit the design
-      image: kicad/kicad:10.0.7
+      image: kicad/kicad:10.0.9
       options: --user root
     env:
       HOME: /root
@@ -37,4 +37,27 @@ jobs:
         with:
           name: smart-usb-relay-fab-${{ github.sha }}
           path: fab/
+          if-no-files-found: error
+
+  kibot:
+    name: KiBot documentation
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/inti-cmnb/kicad10_auto:1.9.1-2_k10.0.9_d13.2
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build schematic PDF, interactive BOM, STEP and renderings
+        run: >
+          kibot
+          -c hardware/smart-usb-relay.kibot.yaml
+          -e "hardware/Smart USB Relay.kicad_sch"
+          -b "hardware/Smart USB Relay.kicad_pcb"
+          -d kibot
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smart-usb-relay-docs-${{ github.sha }}
+          path: kibot/
           if-no-files-found: error
